@@ -1,25 +1,38 @@
-/* GRAPHIC MEMORY — icy minimal / exposed */
+/* =========================================================
+   GRAPHIC MEMORY
+   Exposed fit system — icy minimal / vaporwave industrial
+   Fonts loaded locally (same directory)
+   ========================================================= */
+
+/* ---------- FONT LOAD ---------- */
 @font-face {
   font-family: "TSBlock";
-  src: url("./fonts/TSBlock.ttf") format("truetype");
-  font-display: swap;
-}
-@font-face {
-  font-family: "LEDLIGHT";
-  src: url("./fonts/LEDLIGHT.ttf") format("truetype");
+  src: url("./TS%20Block%20Bold.ttf") format("truetype");
   font-display: swap;
 }
 
+@font-face {
+  font-family: "LEDLIGHT";
+  src: url("./LEDLIGHT.otf") format("opentype");
+  font-display: swap;
+}
+
+/* ---------- ROOT PALETTE ---------- */
 :root{
   --bg: #f2f2ef;
   --panel: #f7f7f4;
   --ink: #1f1f1f;
   --muted: #6a6a6a;
 
+  /* icy whites */
   --ice: #fbfbf8;
-  --ash: #d8d8d2;
   --fog: #ecece7;
 
+  /* ash + bone */
+  --ash: #d8d8d2;
+  --bone: #e6e2db;
+
+  /* oxidized browns */
   --brown: #6b5b4b;
   --brown2: #8a7a68;
 
@@ -30,22 +43,30 @@
   --radius: 18px;
 }
 
-*{ box-sizing: border-box; }
-html,body{ height:100%; }
+/* ---------- RESET ---------- */
+*{
+  box-sizing: border-box;
+}
+html,body{
+  height:100%;
+}
 body{
   margin:0;
-  background: radial-gradient(1200px 900px at 70% 20%, #ffffff 0%, var(--bg) 60%, #e9e4dd 100%);
+  background:
+    radial-gradient(1200px 900px at 70% 20%, #ffffff 0%, var(--bg) 60%, var(--bone) 100%);
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
   letter-spacing: 0.2px;
 }
 
+/* ---------- APP WRAP ---------- */
 .app{
   max-width: 1400px;
   margin: 0 auto;
   padding: 18px;
 }
 
+/* ---------- TOP BAR ---------- */
 .topbar{
   display:flex;
   align-items:flex-end;
@@ -56,45 +77,52 @@ body{
 .brand__name{
   font-family: "TSBlock", ui-sans-serif, system-ui;
   font-size: 30px;
-  letter-spacing: 2px;
+  letter-spacing: 2.4px;
   line-height: 1;
 }
+
 .brand__tag{
   margin-top: 8px;
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: 1.4px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
 }
 
+/* ---------- STATUS ---------- */
 .status{
   display:flex;
   gap:10px;
   align-items:center;
 }
+
 .pill{
   border: 1px solid var(--hard);
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 999px;
   font-size: 12px;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
   background: rgba(255,255,255,.55);
   backdrop-filter: blur(6px);
 }
+
 .pill--ghost{
   border-color: var(--line);
   color: var(--brown);
 }
 
+/* ---------- MAIN GRID ---------- */
 .grid{
   display:grid;
   grid-template-columns: 430px 1fr;
   gap: 14px;
 }
 
+/* ---------- PANELS ---------- */
 .panel{
-  background: linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.55) 100%);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.55) 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -105,17 +133,19 @@ body{
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
   color: var(--brown);
   background: rgba(255,255,255,.35);
 }
 
+/* ---------- TABS ---------- */
 .tabs{
   display:flex;
   gap: 8px;
   padding: 12px 14px 0;
 }
+
 .tab{
   flex:1;
   border: 1px solid var(--line);
@@ -123,21 +153,26 @@ body{
   border-radius: 999px;
   padding: 10px 12px;
   font-size: 12px;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
   cursor:pointer;
 }
+
 .tab--active{
   border-color: var(--hard);
   background: rgba(255,255,255,.75);
 }
 
+/* ---------- TAB PANES ---------- */
 .tabpane{
   display:none;
   padding: 14px;
 }
-.tabpane--active{ display:block; }
+.tabpane--active{
+  display:block;
+}
 
+/* ---------- BLOCKS ---------- */
 .block{
   padding: 12px;
   border: 1px solid var(--line);
@@ -145,25 +180,38 @@ body{
   background: rgba(255,255,255,.35);
   margin-bottom: 12px;
 }
+
 .block__label{
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 10px;
 }
 
-.form{ display:flex; flex-direction:column; gap:10px; }
-.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+/* ---------- FORMS ---------- */
+.form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
 
 .field span{
   display:block;
   font-size: 12px;
   color: var(--muted);
   margin-bottom: 6px;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
 }
-.field input, .field select{
+
+.field input,
+.field select{
   width:100%;
   padding: 11px 12px;
   border: 1px solid var(--line);
@@ -171,10 +219,13 @@ body{
   background: rgba(255,255,255,.75);
   outline: none;
 }
-.field input:focus, .field select:focus{
+
+.field input:focus,
+.field select:focus{
   border-color: var(--hard);
 }
 
+/* ---------- BUTTONS ---------- */
 .row{
   display:flex;
   gap:10px;
@@ -187,22 +238,25 @@ body{
   border: 1px solid var(--hard);
   background: rgba(255,255,255,.8);
   color: var(--ink);
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 999px;
   font-size: 12px;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
   cursor:pointer;
 }
+
 .btn:hover{
   border-color: rgba(25,25,25,.35);
 }
+
 .btn--ghost{
   border-color: var(--line);
   color: var(--brown);
   background: rgba(255,255,255,.45);
 }
 
+/* ---------- DROPZONE ---------- */
 .dropzone{
   position:relative;
   border: 1px dashed rgba(25,25,25,.25);
@@ -211,20 +265,25 @@ body{
   background: rgba(255,255,255,.25);
   cursor:pointer;
 }
+
 .dropzone__hint{
   text-align:center;
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   line-height: 1.45;
 }
-.muted{ color: var(--muted); }
+
+/* ---------- TEXT ---------- */
+.muted{
+  color: var(--muted);
+}
 
 .hint{
   font-size: 12px;
   color: var(--muted);
   line-height: 1.4;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
 }
 
 .divider{
@@ -233,24 +292,28 @@ body{
   margin: 12px 0;
 }
 
+/* ---------- OUTPUT ---------- */
 .output{
   display:flex;
   flex-direction:column;
   gap: 10px;
 }
+
 .output__section{
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: rgba(255,255,255,.55);
 }
+
 .output__title{
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
   color: var(--brown2);
   margin-bottom: 8px;
 }
+
 pre.mono{
   margin:0;
   white-space: pre-wrap;
@@ -259,22 +322,27 @@ pre.mono{
   line-height: 1.45;
 }
 
+/* ---------- CANVAS ---------- */
 .canvasWrap{
   display:flex;
   flex-direction:column;
 }
+
 .canvasShell{
   position:relative;
   padding: 14px;
 }
+
 canvas{
   width: 100%;
   height: auto;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--ice) 0%, var(--fog) 60%, #e7e1d7 100%);
+  background:
+    linear-gradient(180deg, var(--ice) 0%, var(--fog) 60%, #e7e1d7 100%);
 }
 
+/* ---------- OVERLAY HELP ---------- */
 .overlayHelp{
   position:absolute;
   right: 26px;
@@ -285,22 +353,27 @@ canvas{
   background: rgba(255,255,255,.55);
   backdrop-filter: blur(8px);
 }
+
 .overlayHelp__title{
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--muted);
 }
+
 .overlayHelp__text{
   margin-top: 6px;
   font-size: 12px;
   letter-spacing: 1px;
 }
+
+/* LED digital accent */
 .led{
   font-family: "LEDLIGHT", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: var(--brown);
 }
 
+/* ---------- FOOTER ---------- */
 .footerline{
   display:flex;
   justify-content:space-between;
@@ -309,7 +382,9 @@ canvas{
   color: var(--muted);
 }
 
-/* Responsive */
+/* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px){
-  .grid{ grid-template-columns: 1fr; }
+  .grid{
+    grid-template-columns: 1fr;
+  }
 }
