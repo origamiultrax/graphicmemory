@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Graphic Memory</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__name">GRAPHIC MEMORY</div>
+        <div class="brand__tag">exposed fit system / silhouette / material logic</div>
+      </div>
+
+      <div class="status">
+        <div class="pill" id="statusPill">LOCAL PROTOTYPE</div>
+        <div class="pill pill--ghost" id="modePill">MODE: FIT</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT PANEL -->
+      <section class="panel">
+        <div class="panel__title">INPUT</div>
+
+        <div class="tabs">
+          <button class="tab tab--active" data-tab="fit">FIT</button>
+          <button class="tab" data-tab="debrand">DEBRAND</button>
+        </div>
+
+        <!-- FIT TAB -->
+        <div class="tabpane tabpane--active" id="tab-fit">
+          <div class="block">
+            <div class="block__label">BODY MEASUREMENTS</div>
+
+            <div class="form grid2">
+              <label class="field">
+                <span>Height (cm)</span>
+                <input id="mHeight" type="number" value="175" min="120" max="230" />
+              </label>
+              <label class="field">
+                <span>Weight (kg)</span>
+                <input id="mWeight" type="number" value="70" min="35" max="200" />
+              </label>
+
+              <label class="field">
+                <span>Chest (cm)</span>
+                <input id="mChest" type="number" value="96" min="60" max="150" />
+              </label>
+              <label class="field">
+                <span>Waist (cm)</span>
+                <input id="mWaist" type="number" value="78" min="50" max="140" />
+              </label>
+
+              <label class="field">
+                <span>Hips (cm)</span>
+                <input id="mHips" type="number" value="98" min="60" max="160" />
+              </label>
+              <label class="field">
+                <span>Inseam (cm)</span>
+                <input id="mInseam" type="number" value="80" min="55" max="100" />
+              </label>
+
+              <label class="field">
+                <span>Shoulder width (cm)</span>
+                <input id="mShoulder" type="number" value="44" min="30" max="60" />
+              </label>
+              <label class="field">
+                <span>Arm length (cm)</span>
+                <input id="mArm" type="number" value="61" min="40" max="80" />
+              </label>
+            </div>
+
+            <div class="row">
+              <button class="btn" id="btnGenerate">GENERATE SILHOUETTE</button>
+              <button class="btn btn--ghost" id="btnResetFit">RESET</button>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block__label">GARMENT OVERLAY</div>
+
+            <div class="form">
+              <label class="field">
+                <span>Garment type</span>
+                <select id="garmentType">
+                  <option value="tee">T-Shirt / Knit Top</option>
+                  <option value="hoodie">Hoodie / Sweat</option>
+                  <option value="jacket">Jacket / Outerwear</option>
+                  <option value="pants">Pants</option>
+                  <option value="skirt">Skirt</option>
+                </select>
+              </label>
+
+              <div class="dropzone" id="garmentDrop">
+                <div class="dropzone__hint">
+                  DROP PNG (transparent preferred)<br/>
+                  <span class="muted">or click to upload</span>
+                </div>
+                <input id="garmentFile" type="file" accept="image/*" hidden />
+              </div>
+
+              <div class="grid2">
+                <label class="field">
+                  <span>Fit: tight ↔ baggy</span>
+                  <input id="fitBaggy" type="range" min="-30" max="60" value="10" />
+                </label>
+                <label class="field">
+                  <span>Length: cropped ↔ long</span>
+                  <input id="fitCropped" type="range" min="-40" max="60" value="0" />
+                </label>
+              </div>
+
+              <div class="grid2">
+                <label class="field">
+                  <span>Scale</span>
+                  <input id="gScale" type="range" min="30" max="200" value="100" />
+                </label>
+                <label class="field">
+                  <span>Rotate</span>
+                  <input id="gRotate" type="range" min="-45" max="45" value="0" />
+                </label>
+              </div>
+
+              <div class="row">
+                <button class="btn" id="btnSnap">SNAP TO LANDMARKS</button>
+                <button class="btn btn--ghost" id="btnClearGarment">CLEAR GARMENT</button>
+              </div>
+
+              <div class="hint">
+                Drag garment on canvas. Scroll = scale. Shift+Scroll = rotate.
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block__label">OUTPUT</div>
+
+            <div class="output">
+              <div class="output__section">
+                <div class="output__title">TAILORING NOTES</div>
+                <pre id="tailorOut" class="mono"></pre>
+              </div>
+
+              <div class="output__section">
+                <div class="output__title">FABRIC RECOMMENDATION</div>
+                <pre id="fabricOut" class="mono"></pre>
+              </div>
+
+              <div class="row">
+                <button class="btn" id="btnExportFit">EXPORT CANVAS PNG</button>
+                <button class="btn btn--ghost" id="btnExportReport">EXPORT TEXT REPORT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEBRAND TAB -->
+        <div class="tabpane" id="tab-debrand">
+          <div class="block">
+            <div class="block__label">UPLOAD GARMENT PHOTO</div>
+
+            <div class="dropzone" id="debrandDrop">
+              <div class="dropzone__hint">
+                DROP IMAGE (flat lay preferred)<br/>
+                <span class="muted">or click to upload</span>
+              </div>
+              <input id="debrandFile" type="file" accept="image/*" hidden />
+            </div>
+
+            <div class="grid2">
+              <label class="field">
+                <span>Silhouette threshold</span>
+                <input id="maskThreshold" type="range" min="0" max="255" value="220" />
+              </label>
+              <label class="field">
+                <span>Cleanup radius</span>
+                <input id="cleanRadius" type="range" min="4" max="40" value="18" />
+              </label>
+            </div>
+
+            <div class="row">
+              <button class="btn" id="btnExtractSilhouette">EXTRACT SILHOUETTE</button>
+              <button class="btn btn--ghost" id="btnClearDebrand">CLEAR</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="block__label">REMOVE GRAPHICS (MANUAL CLEAN)</div>
+            <div class="grid2">
+              <label class="field">
+                <span>Brush size</span>
+                <input id="brushSize" type="range" min="4" max="80" value="28" />
+              </label>
+              <label class="field">
+                <span>Mode</span>
+                <select id="brushMode">
+                  <option value="clean">CLEAN (blend nearby)</option>
+                  <option value="erase">ERASE (transparent)</option>
+                  <option value="mask">MASK ONLY (preview)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="hint">
+              Paint over graphics/logos to blank them while preserving silhouette.
+              This is a local tool for personal customization (not for counterfeits).
+            </div>
+
+            <div class="row">
+              <button class="btn" id="btnExportDebrand">EXPORT BLANK PNG</button>
+              <button class="btn btn--ghost" id="btnExportMask">EXPORT MASK PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT CANVAS -->
+      <section class="canvasWrap panel">
+        <div class="panel__title">VIEWPORT</div>
+        <div class="canvasShell">
+          <canvas id="mainCanvas" width="900" height="1100"></canvas>
+          <div class="overlayHelp">
+            <div class="overlayHelp__title">EXPOSED SYSTEM</div>
+            <div class="overlayHelp__text">
+              <span class="led">LANDMARKS</span> + <span class="led">EASE</span> + <span class="led">MATERIAL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footerline">
+          <div class="muted">Ice whites / ash greys / oxidized browns</div>
+          <div class="muted">Graphic Memory — local-only prototype</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
